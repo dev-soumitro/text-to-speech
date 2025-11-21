@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>text to voice generator</title>
+  <style>
+    body{
+      background-color: rgb(52, 52, 52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100vw;
+
+    }
+    .container{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      width: 90%;
+      max-width: 400px;
+      background-image: linear-gradient(120deg,rgb(185, 255, 55),rgb(56, 158, 236));
+      padding: 20px;
+      border-radius: 10px;
+
+    }
+    textarea{
+      width: 100%;
+      padding: 10px;
+      font-family: cursive, sans-serif;
+      font-weight: bold;
+      background-color: rgba(255, 246, 246, 0.611);
+      font-size: 18px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    button{
+      width: 100%;
+      height: 40px;
+      padding: 10px;
+      background-image: linear-gradient(120deg,#21ffcf,rgb(62, 39, 235));
+      margin-top: 20px;
+      border: none;
+      outline: none;
+      font-weight: bold;
+      font-style: italic;
+      color: rgb(66, 66, 66);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <textarea name="text" id="textInput" placeholder="input text to speak..."></textarea>
+    <button id="btn">Speak</button>
+  </div>
+  <script>
+    let inputBox = document.getElementById('textInput');
+    let button = document.getElementById('btn');
+
+    let textForSpeaking = '';
+    inputBox.oninput = function(e){
+      textForSpeaking = e.target.value;
+    };
+
+    function speakText(){
+      let speakTo = new SpeechSynthesisUtterance(textForSpeaking);
+      speakTo.volume = 1;
+      speakTo.rate = 1.1;
+      speakTo.pitch = 1;
+      speechSynthesis.speak(speakTo);
+    }
+
+    button.onclick = speakText;
+  </script>
+</body>
+</html>
